@@ -12,7 +12,10 @@ pub struct Record {
 
 pub fn load_corpus(bytes: &[u8]) -> Result<Vec<Record>> {
     if bytes.len() < 11 {
-        return Err(anyhow!("corpus too short: {} bytes, need at least 11", bytes.len()));
+        return Err(anyhow!(
+            "corpus too short: {} bytes, need at least 11",
+            bytes.len()
+        ));
     }
 
     if &bytes[0..4] != MAGIC {
@@ -62,7 +65,10 @@ pub fn load_corpus(bytes: &[u8]) -> Result<Vec<Record>> {
 
         let vec_bytes = dims as usize * 4;
         if pos + vec_bytes > bytes.len() {
-            return Err(anyhow!("truncated at record {}: vector extends past EOF", i));
+            return Err(anyhow!(
+                "truncated at record {}: vector extends past EOF",
+                i
+            ));
         }
         let vector: Vec<f32> = bytes[pos..pos + vec_bytes]
             .chunks_exact(4)
@@ -131,7 +137,11 @@ mod tests {
         let mut bytes = build_corpus(&[]);
         bytes[4] = 0x99;
         let err = load_corpus(&bytes).unwrap_err().to_string();
-        assert!(err.contains("version"), "expected version error, got: {}", err);
+        assert!(
+            err.contains("version"),
+            "expected version error, got: {}",
+            err
+        );
     }
 
     #[test]
@@ -139,7 +149,11 @@ mod tests {
         let mut bytes = build_corpus(&[]);
         bytes[5..7].copy_from_slice(&512u16.to_le_bytes());
         let err = load_corpus(&bytes).unwrap_err().to_string();
-        assert!(err.contains("dimension"), "expected dim error, got: {}", err);
+        assert!(
+            err.contains("dimension"),
+            "expected dim error, got: {}",
+            err
+        );
     }
 
     #[test]

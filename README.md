@@ -1,8 +1,14 @@
-
+```text
+ ██████╗  █████╗ ██████╗ ███████╗
+ ██╔══██╗██╔══██╗██╔══██╗██╔════╝
+ ██████╔╝███████║██████╔╝█████╗
+ ██╔══██╗██╔══██║██╔══██╗██╔══╝
+ ██████╔╝██║  ██║██║  ██║███████╗
+ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝
+```
 
 # BARE
 
-[![CI](https://github.com/Ablation-Tool/BARE/actions/workflows/ci.yml/badge.svg)](https://github.com/Ablation-Tool/BARE/actions/workflows/ci.yml)
 [![SSDF NIST SP 800-218](https://img.shields.io/badge/SSDF-NIST%20SP%20800--218-0057b7?logo=nist&logoColor=white)](https://csrc.nist.gov/publications/detail/sp/800-218/final)
 ![Visitors](https://visitor-badge.laobi.icu/badge?page_id=Ablation-Tool.BARE)
 

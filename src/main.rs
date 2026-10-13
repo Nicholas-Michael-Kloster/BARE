@@ -4,19 +4,18 @@ mod output;
 
 use std::io::Read;
 
-static CORPUS_BYTES:    &[u8] = include_bytes!("../corpus.bin");
+static CORPUS_BYTES: &[u8] = include_bytes!("../corpus.bin");
 static TOKENIZER_BYTES: &[u8] = include_bytes!("../assets/tokenizer.json");
-static CONFIG_BYTES:    &[u8] = include_bytes!("../assets/config.json");
-static WEIGHTS_BYTES:   &[u8] = include_bytes!("../assets/model.safetensors");
+static CONFIG_BYTES: &[u8] = include_bytes!("../assets/config.json");
+static WEIGHTS_BYTES: &[u8] = include_bytes!("../assets/model.safetensors");
 
 const BANNER: &str = r#"
-    ____  ___    ____  ______
-   / __ )/   |  / __ \/ ____/
-  / __  / /| | / /_/ / __/
- / /_/ / ___ |/ _, _/ /___
-/_____/_/  |_/_/ |_/_____/   v{VERSION}
-
-                           by NuClide
+ ██████╗  █████╗ ██████╗ ███████╗
+ ██╔══██╗██╔══██╗██╔══██╗██╔════╝
+ ██████╔╝███████║██████╔╝█████╗
+ ██╔══██╗██╔══██║██╔══██╗██╔══╝
+ ██████╔╝██║  ██║██║  ██║███████╗  v{VERSION}
+ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝
 "#;
 
 const HELP: &str = r#"BARE — Binary Anywhere Rust Encoder
@@ -89,18 +88,18 @@ fn encode_text(
         .encode(text, true)
         .map_err(|e| anyhow!("tokenization failed: {}", e))?;
 
-    let input_ids      = Tensor::new(encoding.get_ids(), device)?.unsqueeze(0)?;
+    let input_ids = Tensor::new(encoding.get_ids(), device)?.unsqueeze(0)?;
     let attention_mask = Tensor::new(encoding.get_attention_mask(), device)?.unsqueeze(0)?;
     let token_type_ids = Tensor::new(encoding.get_type_ids(), device)?.unsqueeze(0)?;
 
     let output = model.forward(&input_ids, &token_type_ids, Some(&attention_mask))?;
 
-    let mask        = attention_mask.unsqueeze(2)?.to_dtype(DType::F32)?;
-    let sum         = output.broadcast_mul(&mask)?.sum(1)?;
-    let count       = mask.sum(1)?;
+    let mask = attention_mask.unsqueeze(2)?.to_dtype(DType::F32)?;
+    let sum = output.broadcast_mul(&mask)?.sum(1)?;
+    let count = mask.sum(1)?;
     let mean_pooled = sum.broadcast_div(&count)?;
-    let norm        = mean_pooled.sqr()?.sum_keepdim(1)?.sqrt()?;
-    let normalized  = mean_pooled.broadcast_div(&norm)?;
+    let norm = mean_pooled.sqr()?.sum_keepdim(1)?.sqrt()?;
+    let normalized = mean_pooled.broadcast_div(&norm)?;
 
     Ok(normalized.squeeze(0)?.to_vec1()?)
 }
@@ -110,7 +109,11 @@ fn category_from_module(name: &str) -> String {
     // splitn always returns Some for n>=1, so the unwrap_or never fires; the is_empty check
     // covers the degenerate case of an empty corpus name.
     let cat = name.splitn(2, '_').next().unwrap_or("unknown");
-    if cat.is_empty() { "unknown".to_string() } else { cat.to_string() }
+    if cat.is_empty() {
+        "unknown".to_string()
+    } else {
+        cat.to_string()
+    }
 }
 
 #[cfg(test)]
@@ -119,12 +122,18 @@ mod tests {
 
     #[test]
     fn category_from_auxiliary_module() {
-        assert_eq!(category_from_module("auxiliary_admin_2wire_xslt_password_reset"), "auxiliary");
+        assert_eq!(
+            category_from_module("auxiliary_admin_2wire_xslt_password_reset"),
+            "auxiliary"
+        );
     }
 
     #[test]
     fn category_from_exploits_module() {
-        assert_eq!(category_from_module("exploits_multi_http_atlassian_confluence_rce"), "exploits");
+        assert_eq!(
+            category_from_module("exploits_multi_http_atlassian_confluence_rce"),
+            "exploits"
+        );
     }
 
     #[test]
@@ -202,7 +211,10 @@ fn main() -> Result<()> {
                 input_path = Some(arg.to_string());
             }
             arg => {
-                eprintln!("bare: unknown flag: {}\n\nRun 'bare --help' for usage.", arg);
+                eprintln!(
+                    "bare: unknown flag: {}\n\nRun 'bare --help' for usage.",
+                    arg
+                );
                 std::process::exit(1);
             }
         }
@@ -240,8 +252,7 @@ fn main() -> Result<()> {
 
     let raw_input = match &input_path {
         Some(path) => {
-            let meta = std::fs::metadata(path)
-                .with_context(|| format!("cannot stat {}", path))?;
+            let meta = std::fs::metadata(path).with_context(|| format!("cannot stat {}", path))?;
             if meta.len() > MAX_INPUT_BYTES {
                 return Err(anyhow!(
                     "input file {} is {} bytes — exceeds 256 MB limit",
@@ -249,8 +260,7 @@ fn main() -> Result<()> {
                     meta.len()
                 ));
             }
-            std::fs::read_to_string(path)
-                .with_context(|| format!("cannot read {}", path))?
+            std::fs::read_to_string(path).with_context(|| format!("cannot read {}", path))?
         }
         None => {
             let mut buf = String::new();
@@ -315,7 +325,11 @@ fn main() -> Result<()> {
         let mut scores: Vec<(&str, f32)> = records
             .iter()
             .map(|r| {
-                let sim: f32 = query_vec.iter().zip(r.vector.iter()).map(|(a, b)| a * b).sum();
+                let sim: f32 = query_vec
+                    .iter()
+                    .zip(r.vector.iter())
+                    .map(|(a, b)| a * b)
+                    .sum();
                 (r.name.as_str(), sim)
             })
             .collect();
@@ -346,9 +360,9 @@ fn main() -> Result<()> {
                     .take(top_k)
                     .enumerate()
                     .map(|(idx, (name, score))| output::Match {
-                        rank:     idx + 1,
-                        module:   name.to_string(),
-                        score:    *score,
+                        rank: idx + 1,
+                        module: name.to_string(),
+                        score: *score,
                         category: category_from_module(name),
                     })
                     .collect();
@@ -362,10 +376,10 @@ fn main() -> Result<()> {
             };
 
         output_findings.push(output::OutputFinding {
-            id:                    finding.id.clone(),
-            title:                 finding.title.clone(),
-            target:                finding.target.clone(),
-            severity:              finding.severity.clone(),
+            id: finding.id.clone(),
+            title: finding.title.clone(),
+            target: finding.target.clone(),
+            severity: finding.severity.clone(),
             matches,
             no_high_confidence_match,
             no_match_reason,
@@ -376,9 +390,9 @@ fn main() -> Result<()> {
     // ── Emit output ───────────────────────────────────────────────────────────
     let out_doc = output::OutputDocument {
         version: 1,
-        source:  "bare".to_string(),
-        corpus:  output::CorpusMeta {
-            size:   records.len(),
+        source: "bare".to_string(),
+        corpus: output::CorpusMeta {
+            size: records.len(),
             sha256,
         },
         findings: output_findings,
