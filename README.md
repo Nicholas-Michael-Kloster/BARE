@@ -47,7 +47,7 @@ BARE is one file. Copy it over and run it.
 |:---|:---|
 | **Single binary** | Model weights, tokenizer, BERT config, and `corpus.bin` are embedded with `include_bytes!` at compile time. The resulting binary has no runtime dependencies beyond libc. |
 | **Pure Rust inference** | Built on Hugging Face [Candle](https://github.com/huggingface/candle), not libtorch. There is no 2.5 GB C++ shared library to ship alongside the binary. |
-| **No side effects** | The binary reads stdin or one file, writes JSON to stdout, and writes progress to stderr. No network calls, no file writes, no persistent state. |
+| **No side effects** | The binary reads stdin or one file, writes JSON to stdout, and writes progress to stderr, so it has no side effects outside the calling process. |
 | **Reproducible results** | Every output document carries the SHA-256 of the embedded corpus and its record count, so a result can be traced to the exact corpus that produced it. |
 | **Checksummed releases** | Each tagged release ships `bare-linux-x86_64` with a `.sha256` sidecar so the binary can be verified on a connected machine before it is carried across an air gap. |
 
@@ -176,13 +176,12 @@ To rebuild the corpus from a fresh Metasploit snapshot, see [CONTRIBUTING.md](CO
 
 ## Requirements
 
-**Binary:** Linux x86_64. No runtime dependencies.
-
-**Build:** Rust 1.70+ stable, `assets/model.safetensors`.
-
-**Adapters:** Python 3.10+, standard library. `defusedxml` is recommended for the nmap adapter.
-
-**Corpus rebuild and parity tooling:** Python 3.10+, `sentence-transformers`, a `GITHUB_TOKEN`.
+| | |
+|:---|:---|
+| **Runtime** | Linux x86_64, no dependencies |
+| **Build** | Rust 1.70+ stable, `assets/model.safetensors` |
+| **Adapters** | Python 3.10+, standard library. `defusedxml` recommended for the nmap adapter |
+| **Corpus rebuild** | Python 3.10+, `sentence-transformers`, `GITHUB_TOKEN` |
 
 ---
 
@@ -198,7 +197,7 @@ BARE is built for authorized security assessment. It returns Metasploit module n
 
 CISA Secure by Design asks software manufacturers to take ownership of security outcomes, be transparent about what their software can and cannot do, and eliminate entire classes of vulnerabilities rather than patching them one at a time.
 
-BARE is written entirely in Rust with no `unsafe` blocks. The Rust compiler eliminates memory safety vulnerabilities — buffer overflows, use-after-free, double-free — at compile time. That is not a runtime check and not a policy; it is a structural property of the build.
+BARE is written entirely in Rust with no `unsafe` blocks. The Rust compiler eliminates memory safety vulnerabilities such as buffer overflows, use-after-free, and double-free at compile time because rejection happens before any binary is emitted.
 
 Input is validated and size-capped before parsing. Malformed input is rejected with a clear error, not silently degraded. The coverage sentinel reports gaps in the corpus rather than papering them over with low-score noise. The Limitations section in this README states what the tool cannot do.
 
