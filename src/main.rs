@@ -305,7 +305,7 @@ fn main() -> Result<()> {
         eprintln!("[*] Encoding: {}", finding.id);
         if finding.description.len() > 2000 {
             eprintln!(
-                "[warn] finding '{}': description is {} chars — MiniLM truncates at ~512 tokens (~350 words); match quality may be reduced",
+                "[warn] finding '{}': description is {} chars. MiniLM truncates at ~512 tokens (~350 words); match quality may be reduced.",
                 finding.id,
                 finding.description.len()
             );
@@ -331,11 +331,11 @@ fn main() -> Result<()> {
         let (matches, no_high_confidence_match, no_match_reason, top_score_seen) =
             if no_match_threshold > 0.0 && top_raw_score < no_match_threshold {
                 eprintln!(
-                    "[!] No corpus coverage for {} (top score {:.3} < threshold {:.2}) — msf corpus may not cover this finding class",
+                    "[!] No corpus coverage for {} (top score {:.3} < threshold {:.2}). The msf corpus may not cover this finding class.",
                     finding.id, top_raw_score, no_match_threshold
                 );
                 let reason = format!(
-                    "top score {:.3} below threshold {:.2} — msf corpus may not cover this finding class (AI/ML services or novel attack categories not represented in Metasploit)",
+                    "top score {:.3} below threshold {:.2}. The msf corpus may not cover this finding class. AI/ML services and novel attack categories are not represented in Metasploit.",
                     top_raw_score, no_match_threshold
                 );
                 (vec![], Some(true), Some(reason), Some(top_raw_score))

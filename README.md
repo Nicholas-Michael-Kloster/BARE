@@ -13,11 +13,11 @@
 
 [![CI](https://github.com/Ablation-Tool/BARE/actions/workflows/ci.yml/badge.svg)](https://github.com/Ablation-Tool/BARE/actions/workflows/ci.yml)
 
-BARE maps security scanner findings to Metasploit modules via semantic search. It ships as a single Rust binary with a BERT encoder and 3,904 exploit module embeddings compiled in. No Python. No PyTorch. No network.
+After a nuclei or nmap scan you have findings but need to know which Metasploit modules to try. BARE answers that by ranking 3,904 modules against each finding using semantic similarity, not keyword matching. The BERT model and corpus are compiled into a single binary so it runs in SCIFs, air-gapped networks, and restricted endpoints where Python and a model runtime cannot be installed.
 
 ## The problem
 
-Semantic search over a Metasploit corpus normally requires Python, `pip`, `torch`, `transformers`, and a vector database — roughly 5 GB of install surface that requires escalation in most restricted environments. Air-gapped networks, SCIFs, and endpoint tools cannot get that stack approved. Those environments have been stuck with keyword search because that is the only thing that compiles to something portable.
+Running semantic search over a Metasploit corpus normally requires Python, `pip`, `torch`, `transformers`, and a vector database, roughly 5 GB of install surface that requires escalation in most restricted environments. Air-gapped networks, SCIFs, and endpoint tools cannot get that stack approved. Those environments have been stuck with keyword search because that is the only thing that compiles to something portable.
 
 BARE puts the tokenizer, BERT weights, and corpus into one 101 MB binary so semantic search works wherever the binary runs.
 
@@ -60,7 +60,7 @@ sha256sum -c bare-linux-x86_64.sha256
 chmod +x bare-linux-x86_64
 ```
 
-No Rust toolchain required. The binary contains the BERT encoder, tokenizer, and full corpus.
+The binary contains the BERT encoder, tokenizer, and corpus. No Rust toolchain required.
 
 ## Build from source
 
@@ -152,7 +152,7 @@ When the top corpus score for a finding falls below `--no-match-threshold` (defa
   "title": "Unauthenticated Ollama API",
   "matches": [],
   "no_high_confidence_match": true,
-  "no_match_reason": "top score 0.412 below threshold 0.55 — msf corpus may not cover this finding class",
+  "no_match_reason": "top score 0.412 below threshold 0.55. The msf corpus may not cover this finding class.",
   "top_score_seen": 0.412
 }
 ```
@@ -170,11 +170,11 @@ BARE consumes a universal `findings.json` format. Adapters convert scanner outpu
 | Shodan  | Available | Bulk banner data and port exports |
 | Trivy   | Planned   | Container and filesystem scans |
 
-See [adapters/README.md](adapters/README.md) to build a new adapter. See [INPUT_FORMAT.md](INPUT_FORMAT.md) for the full schema.
+See [adapters/README.md](adapters/README.md) to build a new adapter. See [INPUT_FORMAT.md](INPUT_FORMAT.md) for the schema.
 
 ## Why Rust
 
-The Rust compiler verifies memory safety at compile time: no dangling pointers, no double-frees, no use-after-free, no buffer overflows in safe code. For a tool that runs in environments where you cannot respond to failure, that removes a category of failure modes rather than patching around them.
+The Rust compiler verifies memory safety at compile time, so BARE won't crash or corrupt memory when processing malformed scanner output. It rejects programs with dangling pointer dereferences, double-frees, and buffer overflows before emitting any binary.
 
 What Rust does not give you is correct math. BARE's ranking is only as good as its parity validation. The Rust encoder output vectors must match the Python sentence-transformers reference to within f32/f64 rounding error (~1e-7 delta). That agreement is enforced as a hard CI gate. See [Parity Validation](#parity-validation).
 
@@ -200,7 +200,7 @@ python tools/parity_check.py python.vec rust.vec --threshold 1e-5
 | rust-bert           | No      | Yes      | No (libtorch) | No                |
 | **BARE**            | **Yes** | **Yes**  | **Yes**       | **Yes**           |
 
-`rust-bert` requires a ~2 GB `libtorch` installation. BARE uses [Candle](https://github.com/huggingface/candle) to run inference natively in Rust. The 101 MB binary size is large for a CLI tool and small for the constraint: a self-contained BERT encoder, tokenizer, and 3,904 pre-encoded module descriptions with zero external dependencies.
+`rust-bert` requires a ~2 GB `libtorch` installation. BARE uses [Candle](https://github.com/huggingface/candle) to run inference natively in Rust. The 101 MB binary is large for a CLI tool and small for the constraint: a BERT encoder, tokenizer, and 3,904 pre-encoded module descriptions with no external runtime dependencies.
 
 See [PRIOR_ART.md](PRIOR_ART.md) for the full comparison with release dates and architectural detail.
 
@@ -211,7 +211,7 @@ BARE enforces a 256 MB maximum on all input before JSON parsing.
 BARE's BERT encoder processes a maximum of 512 tokens per description. Descriptions longer than roughly 350 words are truncated by the tokenizer. BARE emits a stderr warning when a finding's description exceeds 2,000 characters:
 
 ```
-[warn] finding 'CVE-2024-12345': description is 4218 chars — MiniLM truncates at ~512 tokens (~350 words); match quality may be reduced
+[warn] finding 'CVE-2024-12345': description is 4218 chars. MiniLM truncates at ~512 tokens (~350 words); match quality may be reduced.
 ```
 
 Front-load the product name, version, and vulnerability class in the description to maximize embedding signal.
@@ -234,10 +234,7 @@ Set `GITHUB_TOKEN` before running `fetch_modules.py`. The unauthenticated GitHub
 
 ## Schema validation
 
-Input and output formats have machine-readable JSON schemas in `schemas/`:
-
-- `schemas/input.schema.json` — validates `findings.json` before processing
-- `schemas/output.schema.json` — validates ranked output
+`schemas/input.schema.json` validates `findings.json` before processing. `schemas/output.schema.json` validates ranked output. The CI pipeline runs schema checks against sample data from each adapter.
 
 ## Tests
 
@@ -253,9 +250,4 @@ BARE ships with in-repo artifacts for several NIST SP 800-218 practices. See [SE
 
 ## License
 
-Dual-licensed under either of:
-
-- MIT License ([LICENSE-MIT](LICENSE-MIT))
-- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
-
-at your option. The embedded model weights (sentence-transformers/all-MiniLM-L6-v2) are Apache-2.0. The Metasploit module descriptions used to build the corpus are BSD-3-Clause (Rapid7). Both are compatible with this dual license.
+Dual-licensed under MIT ([LICENSE-MIT](LICENSE-MIT)) or Apache-2.0 ([LICENSE-APACHE](LICENSE-APACHE)) at your option. The embedded model weights (sentence-transformers/all-MiniLM-L6-v2) are Apache-2.0. The Metasploit module descriptions used to build the corpus are BSD-3-Clause (Rapid7). Both are compatible with this dual license.
