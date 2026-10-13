@@ -12,13 +12,15 @@
 [![SSDF NIST SP 800-218](https://img.shields.io/badge/SSDF-NIST%20SP%20800--218-0057b7?logo=nist&logoColor=white)](https://csrc.nist.gov/publications/detail/sp/800-218/final)
 ![Visitors](https://visitor-badge.laobi.icu/badge?page_id=Ablation-Tool.BARE)
 
-After a nuclei or nmap scan you have findings but need to know which Metasploit modules to try. BARE answers that by ranking 3,904 modules against each finding using semantic similarity, not keyword matching. The BERT model and corpus are compiled into a single binary so it runs in SCIFs, air-gapped networks, and restricted endpoints where Python and a model runtime cannot be installed.
+A vulnerability scanner gives you findings ranked by CVSS. CVSS scores theoretical severity. It does not tell you whether a finding is exploitable by any adversary with commodity tooling today, or only by one who can write their own exploit. BARE answers that question by mapping each finding to the Metasploit corpus using semantic search. The BERT model and 3,904 module descriptions are compiled into a single binary so it runs on air-gapped and classified systems where Python and a model runtime cannot be installed.
 
 ## The problem
 
-Running semantic search over a Metasploit corpus normally requires Python, `pip`, `torch`, `transformers`, and a vector database, roughly 5 GB of install surface that requires escalation in most restricted environments. Air-gapped networks, SCIFs, and endpoint tools cannot get that stack approved. Those environments have been stuck with keyword search because that is the only thing that compiles to something portable.
+Remediating 400 findings in priority order requires knowing which ones are actually exploitable with existing tooling, not just which ones score highest on paper. A CVSS 7.5 with an active Metasploit module is immediately dangerous to any adversary. A CVSS 9.0 with no working public exploit requires custom development and is a different threat tier. Treating them the same wastes remediation cycles on the wrong findings first.
 
-BARE puts the tokenizer, BERT weights, and corpus into one 101 MB binary so semantic search works wherever the binary runs.
+Determining Metasploit coverage per finding currently requires manual keyword searching. That fails when the finding language and the module name don't share obvious words. "Unauthenticated endpoint returning internal hostnames and process list" does not keyword-match to anything useful. Semantic search finds the relevant module because it understands what the finding means, not just what it says.
+
+BARE runs on air-gapped and classified systems because those environments have the strongest need for this analysis and the least ability to install a 5 GB Python ML stack.
 
 ## How it works
 
@@ -156,7 +158,9 @@ When the top corpus score for a finding falls below `--no-match-threshold` (defa
 }
 ```
 
-This is distinct from `--min-score` filtering. `--min-score` suppresses low-confidence matches when coverage exists but scores are weak. The sentinel fires when coverage is absent entirely.
+The sentinel output is not a failure — it is a threat tier signal. A finding that matches an active Metasploit module is exploitable by any adversary with commodity tooling. A finding that returns `no_high_confidence_match` requires custom exploit development, which narrows the adversary pool to sophisticated actors. Both findings need remediation. Which you fix first depends on your adversary model and exposure.
+
+This distinction is distinct from `--min-score` filtering. `--min-score` suppresses low-confidence matches when coverage exists but scores are weak. The sentinel fires when coverage is absent entirely.
 
 ## Adapters
 
@@ -164,10 +168,10 @@ BARE consumes a universal `findings.json` format. Adapters convert scanner outpu
 
 | Source  | Status    | Best for |
 |---------|-----------|----------|
-| Nuclei  | Available | Confirmed vulnerabilities and CVEs |
-| Nmap    | Available | Service fingerprints and version strings |
-| Shodan  | Available | Bulk banner data and port exports |
-| Trivy   | Planned   | Container and filesystem scans |
+| Nuclei  | Available | Confirmed CVEs and vulnerability findings |
+| Nmap    | Available | Service exposure and version strings |
+| Shodan  | Available | External attack surface and banner data |
+| Trivy   | Planned   | Container and dependency vulnerabilities |
 
 See [adapters/README.md](adapters/README.md) to build a new adapter. See [INPUT_FORMAT.md](INPUT_FORMAT.md) for the schema.
 
