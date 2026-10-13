@@ -14,7 +14,7 @@
 
 BARE maps scanner findings to Metasploit modules using semantic search.
 
-It depends on neither a network connection nor an external runtime, which makes it the only semantic exploit mapper that runs on air-gapped and classified systems. The BERT encoder, tokenizer, and 3,904 module descriptions ship compiled into the binary.
+Security analysts in SCIFs, OT engineers on isolated industrial networks, and red team operators on air-gapped client hardware all generate scanner output but cannot install a Python ML stack to interpret it. BARE installs as a single file copy and runs with no network access because the BERT encoder, tokenizer, and 3,904 module descriptions are compiled into the binary.
 
 Feed it nuclei, nmap, or Shodan output and it returns ranked Metasploit module matches per finding, so you know which findings are commodity-exploitable and which require a custom actor.
 
