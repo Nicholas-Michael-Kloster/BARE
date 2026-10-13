@@ -7,6 +7,8 @@
  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝
 ```
 
+
+(this is from my old repo nuclide-research. style is off and the README makes me nauseous - work in progress - but the tool works)
 # BARE
 
 [![SSDF NIST SP 800-218](https://img.shields.io/badge/SSDF-NIST%20SP%20800--218-0057b7?logo=nist&logoColor=white)](https://csrc.nist.gov/publications/detail/sp/800-218/final)
