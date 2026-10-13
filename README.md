@@ -1,5 +1,5 @@
 <h1 align="center">BARE</h1>
-<p align="center"><strong>Binary Anywhere Rust Encoder</strong></p>
+
 
 
 BARE maps scanner findings to Metasploit modules with semantic search.
