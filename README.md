@@ -1,5 +1,6 @@
 <h1 align="center">BARE</h1>
 
+![](https://komarev.com/ghpvc/?username=Ablation-Tool&repo=BARE&color=grey) [![NIST SP 800-218](https://img.shields.io/badge/NIST%20SP%20800--218-SSDF-grey)](SECURITY.md) [![CISA Secure by Design](https://img.shields.io/badge/CISA-Secure%20by%20Design-grey)](SECURITY.md) [![CI](https://img.shields.io/github/actions/workflow/status/Ablation-Tool/BARE/ci.yml?branch=main&label=CI&color=grey)](https://github.com/Ablation-Tool/BARE/actions) [![License](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-grey)](LICENSE-MIT) [![Sponsor Me](https://img.shields.io/badge/Sponsor_Me-grey?logo=githubsponsors&logoColor=white)](https://github.com/Ablation-Tool/ablation/blob/main/docs/SPONSORS.md)
 
 
 BARE maps scanner findings to Metasploit modules with semantic search.
@@ -192,6 +193,18 @@ BARE is built for authorized security assessment. It returns Metasploit module n
 ---
 
 ## Standards
+
+**[CISA Secure by Design](https://www.cisa.gov/securebydesign)**
+
+CISA Secure by Design asks software manufacturers to take ownership of security outcomes, be transparent about what their software can and cannot do, and eliminate entire classes of vulnerabilities rather than patching them one at a time.
+
+BARE is written entirely in Rust with no `unsafe` blocks. The Rust compiler eliminates memory safety vulnerabilities — buffer overflows, use-after-free, double-free — at compile time. That is not a runtime check and not a policy; it is a structural property of the build.
+
+Input is validated and size-capped before parsing. Malformed input is rejected with a clear error, not silently degraded. The coverage sentinel reports gaps in the corpus rather than papering them over with low-score noise. The Limitations section in this README states what the tool cannot do.
+
+[SECURITY.md](SECURITY.md) publishes the disclosure process, SLA table, and CISA practice mapping.
+
+---
 
 **[NIST SP 800-218](https://csrc.nist.gov/pubs/sp/800/218/final)**
 

@@ -39,6 +39,30 @@ You will receive an acknowledgement within 2 business days.
 - Input size is capped at 256 MB before JSON parsing. Oversized inputs are rejected immediately.
 - All subprocess argument lists in the adapters avoid shell interpolation. `shell=True` is not used.
 
+## CISA Secure by Design alignment
+
+CISA Secure by Design has three principles: take ownership of security outcomes, embrace radical transparency, and eliminate classes of vulnerabilities. The following describes how BARE addresses each.
+
+**Take ownership of security outcomes**
+
+Input size is capped at 256 MB before JSON parsing begins. Schema validation rejects missing or empty required fields with a clear error. Corpus integrity is checked for magic bytes, format version, vector dimension, and truncation on every load — a corrupt corpus fails at startup, not mid-ranking. Malformed input never degrades silently.
+
+**Radical transparency**
+
+The Limitations section in README states what BARE cannot do: the corpus is frozen at compile time, the model was not fine-tuned on security text, and coverage gaps for AI/ML services and novel attack categories are real. The coverage sentinel reports those gaps explicitly rather than returning noise. Output carries the SHA-256 of the embedded corpus so every result is traceable to the corpus that produced it. This document publishes the disclosure process and SLA commitments.
+
+**Eliminate classes of vulnerabilities**
+
+BARE is written entirely in Rust with no `unsafe` blocks. The Rust compiler eliminates memory safety vulnerabilities — buffer overflows, use-after-free, double-free, integer overflow — at compile time. `cargo audit` in CI rejects builds with known-vulnerable dependencies. `cargo clippy -- -D warnings` rejects code that would otherwise compile with undefined behavior risks.
+
+| CISA SbD Principle | In-repo evidence |
+|--------------------|-----------------|
+| Take ownership | Schema validation; corpus integrity check; 256 MB input cap; clear error on malformed input |
+| Radical transparency | Limitations section in README; coverage sentinel; corpus SHA-256 in output; this document |
+| Eliminate classes | Rust (no `unsafe`); `cargo audit` in CI; `cargo clippy -- -D warnings` in CI |
+
+---
+
 ## In-repo SSDF practice coverage
 
 The following NIST SP 800-218 (SSDF v1.1) practices have in-repository evidence. This is not a compliance certification — SSDF is a process framework with no accreditation body. Many practices also require GitHub repository settings (branch protection, required reviews, secret scanning) that are outside this file.
