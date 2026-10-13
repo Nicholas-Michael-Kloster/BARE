@@ -12,6 +12,8 @@
 # BARE
 
 [![CI](https://github.com/Ablation-Tool/BARE/actions/workflows/ci.yml/badge.svg)](https://github.com/Ablation-Tool/BARE/actions/workflows/ci.yml)
+[![SSDF NIST SP 800-218](https://img.shields.io/badge/SSDF-NIST%20SP%20800--218-0057b7?logo=nist&logoColor=white)](https://csrc.nist.gov/publications/detail/sp/800-218/final)
+![Visitors](https://visitor-badge.laobi.icu/badge?page_id=Ablation-Tool.BARE)
 
 After a nuclei or nmap scan you have findings but need to know which Metasploit modules to try. BARE answers that by ranking 3,904 modules against each finding using semantic similarity, not keyword matching. The BERT model and corpus are compiled into a single binary so it runs in SCIFs, air-gapped networks, and restricted endpoints where Python and a model runtime cannot be installed.
 
