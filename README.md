@@ -1,8 +1,6 @@
 <h1 align="center">BARE</h1>
 <p align="center"><strong>Binary Anywhere Rust Encoder</strong></p>
 
-![](https://komarev.com/ghpvc/?username=Ablation-Tool&repo=BARE&color=grey) [![NIST SP 800-218](https://img.shields.io/badge/NIST%20SP%20800--218-SSDF-grey)](SECURITY.md) [![CI](https://img.shields.io/github/actions/workflow/status/Ablation-Tool/BARE/ci.yml?branch=main&label=CI&color=grey)](https://github.com/Ablation-Tool/BARE/actions) [![License](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-grey)](LICENSE-MIT) [![Sponsor Me](https://img.shields.io/badge/Sponsor_Me-grey?logo=githubsponsors&logoColor=white)](https://github.com/Ablation-Tool/ablation/blob/main/docs/SPONSORS.md)
-
 
 BARE maps scanner findings to Metasploit modules with semantic search.
 
