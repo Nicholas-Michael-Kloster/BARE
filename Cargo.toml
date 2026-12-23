@@ -11,7 +11,7 @@ repository = "https://github.com/Nicholas-Michael-Kloster/BARE"
 # Hugging Face Rust ML framework
 candle-core         = { version = "0.8", features = [] }
 candle-nn           = { version = "0.8" }
-candle-transformers = { version = "0.8" }
+candle-transformers = { version = "0.11" }
 
 # Tokenizer - this is already written in Rust under the hood
 # so this dependency is more "binding" than "port"
