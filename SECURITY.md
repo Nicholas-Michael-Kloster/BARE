@@ -45,7 +45,7 @@ CISA Secure by Design has three principles: take ownership of security outcomes,
 
 **Take ownership of security outcomes**
 
-Input size is capped at 256 MB before JSON parsing begins. Schema validation rejects missing or empty required fields with a clear error. Corpus integrity is checked for magic bytes, format version, vector dimension, and truncation on every load — a corrupt corpus fails at startup, not mid-ranking. Malformed input never degrades silently.
+Input size is capped at 256 MB before JSON parsing begins. Schema validation rejects missing or empty required fields with a clear error. Corpus integrity is checked for magic bytes, format version, vector dimension, and truncation on every load - a corrupt corpus fails at startup, not mid-ranking. Malformed input never degrades silently.
 
 **Radical transparency**
 
@@ -53,7 +53,7 @@ The Limitations section in README states what BARE cannot do: the corpus is froz
 
 **Eliminate classes of vulnerabilities**
 
-BARE is written entirely in Rust with no `unsafe` blocks. The Rust compiler eliminates memory safety vulnerabilities — buffer overflows, use-after-free, double-free, integer overflow — at compile time. `cargo audit` in CI rejects builds with known-vulnerable dependencies. `cargo clippy -- -D warnings` rejects code that would otherwise compile with undefined behavior risks.
+BARE is written entirely in Rust with no `unsafe` blocks. The Rust compiler eliminates memory safety vulnerabilities - buffer overflows, use-after-free, double-free, integer overflow - at compile time. `cargo audit` in CI rejects builds with known-vulnerable dependencies. `cargo clippy -- -D warnings` rejects code that would otherwise compile with undefined behavior risks.
 
 | CISA SbD Principle | In-repo evidence |
 |--------------------|-----------------|
@@ -65,7 +65,7 @@ BARE is written entirely in Rust with no `unsafe` blocks. The Rust compiler elim
 
 ## In-repo SSDF practice coverage
 
-The following NIST SP 800-218 (SSDF v1.1) practices have in-repository evidence. This is not a compliance certification — SSDF is a process framework with no accreditation body. Many practices also require GitHub repository settings (branch protection, required reviews, secret scanning) that are outside this file.
+The following NIST SP 800-218 (SSDF v1.1) practices have in-repository evidence. This is not a compliance certification - SSDF is a process framework with no accreditation body. Many practices also require GitHub repository settings (branch protection, required reviews, secret scanning) that are outside this file.
 
 | Practice | Evidence |
 |----------|----------|

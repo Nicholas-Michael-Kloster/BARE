@@ -3,9 +3,9 @@ name    = "bare"
 version = "0.1.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-authors = ["Nicholas Kloster"]
+authors = ["Nicholas Michael Kloster"]
 description = "Semantic search for security scanner findings as a single Rust binary."
-repository = "https://github.com/Ablation-Tool/BARE"
+repository = "https://github.com/Nicholas-Michael-Kloster/BARE"
 
 [dependencies]
 # Hugging Face Rust ML framework
@@ -13,7 +13,7 @@ candle-core         = { version = "0.8", features = [] }
 candle-nn           = { version = "0.8" }
 candle-transformers = { version = "0.8" }
 
-# Tokenizer — this is already written in Rust under the hood
+# Tokenizer - this is already written in Rust under the hood
 # so this dependency is more "binding" than "port"
 tokenizers = { version = "0.19", default-features = false, features = ["onig"] }
 

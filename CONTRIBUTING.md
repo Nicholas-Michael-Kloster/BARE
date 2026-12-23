@@ -3,7 +3,7 @@
 ## Setup
 
 ```bash
-git clone https://github.com/Ablation-Tool/BARE
+git clone https://github.com/Nicholas-Michael-Kloster/BARE
 cd BARE
 
 # Fetch model weights (gitignored; required for cargo build)
@@ -51,7 +51,7 @@ python serialize.py        # encodes descriptions into corpus.bin
 cargo build --release      # embeds new corpus.bin into the binary
 ```
 
-Set `GITHUB_TOKEN` before running `fetch_modules.py` — the unauthenticated GitHub API rate limit will exhaust before the full module tree is fetched.
+Set `GITHUB_TOKEN` before running `fetch_modules.py` - the unauthenticated GitHub API rate limit will exhaust before the full module tree is fetched.
 
 ## Changing score thresholds or sentinel logic
 

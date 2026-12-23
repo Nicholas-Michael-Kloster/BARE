@@ -1,6 +1,6 @@
 <h1 align="center">BARE</h1>
 
-[![NIST SP 800-218](https://img.shields.io/badge/NIST%20SP%20800--218-SSDF-grey)](SECURITY.md) [![CISA Secure by Design](https://img.shields.io/badge/CISA-Secure%20by%20Design-grey)](SECURITY.md) [![Sponsor Me](https://img.shields.io/badge/Sponsor_Me-grey?logo=githubsponsors&logoColor=white)](https://github.com/Ablation-Tool/ablation/blob/main/docs/SPONSORS.md)
+[![NIST SP 800-218](https://img.shields.io/badge/NIST%20SP%20800--218-SSDF-grey)](SECURITY.md) [![CISA Secure by Design](https://img.shields.io/badge/CISA-Secure%20by%20Design-grey)](SECURITY.md)
 
 
 BARE maps scanner findings to Metasploit modules with semantic search.
@@ -110,11 +110,11 @@ No existing tool combines all five properties. See [PRIOR_ART.md](PRIOR_ART.md) 
 
 ## Install
 
-Download from the [Releases](https://github.com/Ablation-Tool/BARE/releases) page and verify the checksum on a connected machine before transferring:
+Download from the [Releases](https://github.com/Nicholas-Michael-Kloster/BARE/releases) page and verify the checksum on a connected machine before transferring:
 
 ```bash
-curl -LO https://github.com/Ablation-Tool/BARE/releases/latest/download/bare-linux-x86_64
-curl -LO https://github.com/Ablation-Tool/BARE/releases/latest/download/bare-linux-x86_64.sha256
+curl -LO https://github.com/Nicholas-Michael-Kloster/BARE/releases/latest/download/bare-linux-x86_64
+curl -LO https://github.com/Nicholas-Michael-Kloster/BARE/releases/latest/download/bare-linux-x86_64.sha256
 sha256sum -c bare-linux-x86_64.sha256
 chmod +x bare-linux-x86_64
 ```
@@ -161,7 +161,7 @@ The 0.55 default was calibrated against a survey where the maximum BARE score on
 ## Build from Source
 
 ```bash
-git clone https://github.com/Ablation-Tool/BARE
+git clone https://github.com/Nicholas-Michael-Kloster/BARE
 cd BARE
 curl -fsSL -o assets/model.safetensors \
   https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/model.safetensors

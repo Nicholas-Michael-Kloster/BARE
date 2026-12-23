@@ -108,42 +108,11 @@ fn category_from_module(name: &str) -> String {
     // First underscore-delimited segment of a corpus ID: "auxiliary_admin_...", "exploits_multi_..."
     // splitn always returns Some for n>=1, so the unwrap_or never fires; the is_empty check
     // covers the degenerate case of an empty corpus name.
-    let cat = name.splitn(2, '_').next().unwrap_or("unknown");
+    let cat = name.split('_').next().unwrap_or("unknown");
     if cat.is_empty() {
         "unknown".to_string()
     } else {
         cat.to_string()
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn category_from_auxiliary_module() {
-        assert_eq!(
-            category_from_module("auxiliary_admin_2wire_xslt_password_reset"),
-            "auxiliary"
-        );
-    }
-
-    #[test]
-    fn category_from_exploits_module() {
-        assert_eq!(
-            category_from_module("exploits_multi_http_atlassian_confluence_rce"),
-            "exploits"
-        );
-    }
-
-    #[test]
-    fn category_from_no_underscore() {
-        assert_eq!(category_from_module("nounder"), "nounder");
-    }
-
-    #[test]
-    fn category_from_empty_string() {
-        assert_eq!(category_from_module(""), "unknown");
     }
 }
 
@@ -401,4 +370,35 @@ fn main() -> Result<()> {
     println!("{}", serde_json::to_string_pretty(&out_doc)?);
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn category_from_auxiliary_module() {
+        assert_eq!(
+            category_from_module("auxiliary_admin_2wire_xslt_password_reset"),
+            "auxiliary"
+        );
+    }
+
+    #[test]
+    fn category_from_exploits_module() {
+        assert_eq!(
+            category_from_module("exploits_multi_http_atlassian_confluence_rce"),
+            "exploits"
+        );
+    }
+
+    #[test]
+    fn category_from_no_underscore() {
+        assert_eq!(category_from_module("nounder"), "nounder");
+    }
+
+    #[test]
+    fn category_from_empty_string() {
+        assert_eq!(category_from_module(""), "unknown");
+    }
 }
