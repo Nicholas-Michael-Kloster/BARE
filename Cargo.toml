@@ -9,7 +9,7 @@ repository = "https://github.com/Nicholas-Michael-Kloster/BARE"
 
 [dependencies]
 # Hugging Face Rust ML framework
-candle-core         = { version = "0.8", features = [] }
+candle-core         = { version = "0.11", features = [] }
 candle-nn           = { version = "0.8" }
 candle-transformers = { version = "0.8" }
 
